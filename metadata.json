@@ -1,0 +1,5 @@
+{
+  "name": "TexCount Web",
+  "description": "A modern, dark-themed web interface for the TexCount LaTeX word counter, running entirely in your browser using WebPerl.",
+  "requestFramePermissions": []
+}
