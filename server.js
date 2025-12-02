@@ -22,7 +22,7 @@ const TEXCOUNT_PATH = path.join(__dirname, 'texcount.pl');
 
 // Ensure texcount.pl exists
 if (!fs.existsSync(TEXCOUNT_PATH)) {
-  console.warn("WARNING: texcount.pl not found in root directory.");
+  console.warn('WARNING: texcount.pl not found in root directory.');
   console.warn("Please run 'node setup.js' to download it.");
 }
 
@@ -35,7 +35,10 @@ app.post('/api/count', (req, res) => {
 
   // Create a unique temporary file
   const tempDir = os.tmpdir();
-  const tempFile = path.join(tempDir, `texcount_${Date.now()}_${Math.random().toString(36).substring(7)}.tex`);
+  const tempFile = path.join(
+    tempDir,
+    `texcount_${Date.now()}_${Math.random().toString(36).substring(7)}.tex`
+  );
 
   fs.writeFile(tempFile, latex, (err) => {
     if (err) {
@@ -44,7 +47,7 @@ app.post('/api/count', (req, res) => {
     }
 
     // Construct command: perl texcount.pl [options] tempFile
-    const args = [TEXCOUNT_PATH, "-sub=chapter"];
+    const args = [TEXCOUNT_PATH, '-sub=chapter'];
     if (useCharCount) args.push('-char');
     args.push(tempFile);
 
@@ -65,10 +68,10 @@ app.post('/api/count', (req, res) => {
         // TexCount might return non-zero exit codes on warnings, but we usually want stdout anyway.
         // If stdout is empty, it's a real error.
         if (!stdout) {
-             return res.status(500).json({
-                 error: 'Execution failed',
-                 details: stderr || error.message
-             });
+          return res.status(500).json({
+            error: 'Execution failed',
+            details: stderr || error.message,
+          });
         }
       }
 

@@ -11,5 +11,5 @@ export interface TexCountResult {
 export enum AppStatus {
   READY = 'READY',
   RUNNING = 'RUNNING',
-  ERROR = 'ERROR'
+  ERROR = 'ERROR',
 }

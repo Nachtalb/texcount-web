@@ -7,27 +7,29 @@
     "server": "node server.js",
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "format": "prettier --write ."
   },
   "dependencies": {
+    "body-parser": "^2.2.1",
+    "child_process": "^1.0.2",
+    "clsx": "^2.1.1",
+    "cors": "^2.8.5",
+    "express": "^5.2.1",
+    "fs": "^0.0.1-security",
+    "https": "^1.0.0",
+    "lucide-react": "^0.555.0",
+    "os": "^0.1.2",
+    "path": "^0.12.7",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "recharts": "^3.5.1",
-    "clsx": "^2.1.1",
-    "lucide-react": "^0.555.0",
-    "body-parser": "^2.2.1",
-    "url": "^0.11.4",
-    "cors": "^2.8.5",
-    "fs": "^0.0.1-security",
-    "https": "^1.0.0",
-    "express": "^5.2.1",
-    "os": "^0.1.2",
-    "path": "^0.12.7",
-    "child_process": "^1.0.2"
+    "url": "^0.11.4"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
     "@vitejs/plugin-react": "^5.0.0",
+    "prettier": "^3.7.3",
     "typescript": "~5.8.2",
     "vite": "^6.2.0"
   }
